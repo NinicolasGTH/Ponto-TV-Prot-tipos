@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PontoTV — Protótipo 3: Dark Bold</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080c12;
+      --bg2: #0d1117;
+      --bg3: #141920;
+      --blue: #0072c0;
+      --blue-bright: #0ea5e9;
+      --yellow: #f9ae42;
+      --white: #f0f4f8;
+      --muted: #64748b;
+      --border: rgba(255,255,255,0.06);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--white); overflow-x: hidden; }
+
+    /* GRID BG */
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 70px; padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(8,12,18,0.8); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 1.2rem; letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--yellow); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 0.875rem; color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--yellow); color: #080c12;
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 0.85rem; padding: 0.6rem 1.4rem;
+      border-radius: 6px; text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; padding-top: 70px;
+      display: flex; align-items: center;
+      position: relative; z-index: 1;
+    }
+    .glow {
+      position: absolute; border-radius: 50%;
+      pointer-events: none; filter: blur(80px);
+    }
+    .glow-blue { width: 500px; height: 500px; background: rgba(0,114,192,0.12); top: 10%; left: -10%; }
+    .glow-yellow { width: 300px; height: 300px; background: rgba(249,174,66,0.08); bottom: 10%; right: 5%; }
+    .hero-inner { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; width: 100%; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--yellow); }
+    h1 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 0.9; letter-spacing: -0.04em;
+      margin-bottom: 2rem;
+    }
+    h1 .line2 { display: block; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.2); }
+    h1 .accent { color: var(--yellow); -webkit-text-stroke: 0; }
+    .hero-desc { max-width: 520px; color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 3rem; font-weight: 300; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+    .btn-yellow {
+      background: var(--yellow); color: #080c12;
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 0.9rem; padding: 0.9rem 2rem; border-radius: 8px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 8px 32px rgba(249,174,66,0.3);
+    }
+    .btn-yellow:hover { opacity: 0.9; transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--muted);
+      font-family: 'Syne', sans-serif; font-weight: 600;
+      font-size: 0.9rem; padding: 0.9rem 2rem; border-radius: 8px;
+      text-decoration: none; transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.3); color: var(--white); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, auto); gap: 3rem; max-width: fit-content; }
+    .hstat-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.5rem; line-height: 1; }
+    .hstat-num.blue { color: var(--blue-bright); }
+    .hstat-num.yellow { color: var(--yellow); }
+    .hstat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* MARQUEE */
+    .marquee-wrap { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.25rem 0; overflow: hidden; position: relative; z-index: 1; background: var(--bg2); }
+    .marquee { display: flex; gap: 4rem; animation: marquee 20s linear infinite; white-space: nowrap; }
+    .marquee-item { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 1rem; }
+    .marquee-item::after { content: '✦'; color: var(--yellow); font-size: 0.6rem; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* CARDS */
+    .cards-section { padding: 8rem 2rem; position: relative; z-index: 1; }
+    .cards-inner { max-width: 1200px; margin: 0 auto; }
+    .cards-header { margin-bottom: 4rem; }
+    .section-tag { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--yellow); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+    .section-tag::before { content: ''; width: 20px; height: 1px; background: var(--yellow); }
+    .cards-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -0.03em; line-height: 1.05; }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .card { background: var(--bg2); padding: 2.5rem; transition: background 0.2s; }
+    .card:hover { background: var(--bg3); }
+    .card-icon { width: 48px; height: 48px; border-radius: 10px; background: rgba(0,114,192,0.15); border: 1px solid rgba(0,114,192,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.5rem; }
+    .card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 0.75rem; }
+    .card-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+
+    /* HIGHLIGHT */
+    .highlight-section { padding: 8rem 2rem; background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); position: relative; z-index: 1; }
+    .highlight-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .big-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(5rem, 12vw, 10rem); line-height: 0.85; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.1); position: relative; }
+    .big-num span { color: var(--yellow); -webkit-text-stroke: 0; font-size: 0.35em; vertical-align: super; }
+    .highlight-text { }
+    .highlight-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem; letter-spacing: -0.02em; margin-bottom: 1.5rem; line-height: 1.15; }
+    .highlight-desc { color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+    .highlight-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .highlight-list li { font-size: 0.9rem; color: var(--muted); display: flex; align-items: center; gap: 0.75rem; }
+    .highlight-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--yellow); flex-shrink: 0; }
+
+    /* CTA */
+    .cta-section { padding: 8rem 2rem; position: relative; z-index: 1; }
+    .cta-box { max-width: 900px; margin: 0 auto; background: var(--bg2); border: 1px solid var(--border); border-radius: 24px; padding: 5rem; text-align: center; position: relative; overflow: hidden; }
+    .cta-box::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 300px; height: 300px; border-radius: 50%; background: rgba(0,114,192,0.08); pointer-events: none; }
+    .cta-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -0.03em; margin-bottom: 1rem; line-height: 1.05; }
+    .cta-title .y { color: var(--yellow); }
+    .cta-sub { color: var(--muted); font-size: 1rem; margin-bottom: 2.5rem; }
+    .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    footer { padding: 2.5rem 2rem; border-top: 1px solid var(--border); position: relative; z-index: 1; }
+    footer .fi { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    footer p { font-size: 0.78rem; color: rgba(255,255,255,0.2); }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .highlight-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .cta-box { padding: 3rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow glow-blue"></div>
+  <div class="glow glow-yellow"></div>
+
+  <nav>
+    <div class="nav-logo">Ponto<span>TV</span></div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Unidades</a></li>
+      <li><a href="#">Anunciantes</a></li>
+      <li><a href="#">Franqueados</a></li>
+    </ul>
+    <a href="#contato" class="nav-cta">Anunciar agora</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow reveal">Mídia indoor · Curitiba · Desde 2013</p>
+      <h1 class="reveal">
+        Sua marca<br>
+        <span class="line2">onde o</span>
+        <span class="accent"> público</span><br>
+        <span class="line2">está.</span>
+      </h1>
+      <p class="hero-desc reveal">Publicidade em TVs estrategicamente posicionadas em estabelecimentos de alta circulação. Impacto real, audiência qualificada.</p>
+      <div class="hero-btns reveal">
+        <a href="#contato" class="btn-yellow">
+          Quero anunciar
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#sobre" class="btn-outline">Conhecer a PontoTV</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div>
+          <div class="hstat-num yellow">150+</div>
+          <div class="hstat-label">Pontos ativos</div>
+        </div>
+        <div>
+          <div class="hstat-num blue">2M+</div>
+          <div class="hstat-label">Pessoas/mês</div>
+        </div>
+        <div>
+          <div class="hstat-num" style="color:rgba(255,255,255,0.8)">10+</div>
+          <div class="hstat-label">Anos no mercado</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <span class="marquee-item">Mídia Indoor</span>
+      <span class="marquee-item">Totens Exclusivos</span>
+      <span class="marquee-item">Alta Circulação</span>
+      <span class="marquee-item">Segmentação Local</span>
+      <span class="marquee-item">Franquias</span>
+      <span class="marquee-item">Resultados Reais</span>
+      <span class="marquee-item">Mídia Indoor</span>
+      <span class="marquee-item">Totens Exclusivos</span>
+      <span class="marquee-item">Alta Circulação</span>
+      <span class="marquee-item">Segmentação Local</span>
+      <span class="marquee-item">Franquias</span>
+      <span class="marquee-item">Resultados Reais</span>
+    </div>
+  </div>
+
+  <section id="sobre" class="cards-section">
+    <div class="cards-inner">
+      <div class="cards-header reveal">
+        <p class="section-tag">O que fazemos</p>
+        <h2 class="cards-title">Soluções que <br>geram impacto</h2>
+      </div>
+      <div class="cards-grid">
+        <div class="card reveal">
+          <div class="card-icon">📺</div>
+          <h3 class="card-title">Mídia em TV</h3>
+          <p class="card-desc">Seus anúncios em vídeo exibidos em TVs nos melhores pontos comerciais da cidade, atingindo seu público no momento certo.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🗼</div>
+          <h3 class="card-title">Totens Exclusivos</h3>
+          <p class="card-desc">Estruturas de alta visibilidade com sua marca em destaque em locais de grande circulação e impacto visual.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🤝</div>
+          <h3 class="card-title">Seja Franqueado</h3>
+          <p class="card-desc">Leve a PontoTV para sua cidade. Modelo de negócio comprovado com suporte completo e treinamento especializado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlight-section">
+    <div class="highlight-inner">
+      <div class="reveal">
+        <div class="big-num">2M<span>+</span></div>
+      </div>
+      <div class="highlight-text reveal">
+        <h3 class="highlight-title">Pessoas impactadas<br>todo mês pela PontoTV</h3>
+        <p class="highlight-desc">Nossa rede cobre os principais pontos comerciais de Curitiba e região, garantindo que sua marca apareça para quem realmente importa.</p>
+        <ul class="highlight-list">
+          <li>Salões de beleza e barbearias</li>
+          <li>Clínicas e consultórios</li>
+          <li>Academias e centros esportivos</li>
+          <li>Estabelecimentos comerciais em geral</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="cta-section">
+    <div class="cta-box reveal">
+      <h2 class="cta-title">Pronto pra colocar<br>sua marca no <span class="y">ponto certo?</span></h2>
+      <p class="cta-sub">Fale com nosso time e descubra o plano ideal para o seu negócio.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/5511971920250" class="btn-yellow">
+          💬 Falar pelo WhatsApp
+        </a>
+        <a href="mailto:contato@pontotv.com.br" class="btn-outline">Enviar e-mail</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fi">
+      <p>© <script>document.write(new Date().getFullYear());</script> PontoTV Publicidade · Curitiba, PR</p>
+      <p>Instagram · Facebook · LinkedIn · YouTube</p>
+    </div>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

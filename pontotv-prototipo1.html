@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PontoTV — Protótipo 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,600;0,700;0,900;1,300&family=Barlow+Condensed:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #0072c0;
+      --blue-dark: #00508a;
+      --blue-light: #e8f4fd;
+      --yellow: #f9ae42;
+      --yellow-dark: #e09520;
+      --white: #ffffff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-500: #64748b;
+      --gray-700: #334155;
+      --gray-900: #0f172a;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; color: var(--gray-900); background: var(--white); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 2rem;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--gray-200);
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(0,114,192,0.08); }
+    .nav-logo { display: flex; align-items: center; gap: 0.5rem; }
+    .nav-logo-badge {
+      background: var(--blue); color: white;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 1rem; letter-spacing: 0.05em;
+      padding: 4px 10px; border-radius: 4px;
+    }
+    .nav-logo-text { font-weight: 700; font-size: 1.25rem; color: var(--gray-900); letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-weight: 600; font-size: 0.9rem; color: var(--gray-700); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta {
+      background: var(--blue); color: white;
+      font-weight: 700; font-size: 0.875rem;
+      padding: 0.6rem 1.5rem; border-radius: 6px;
+      text-decoration: none; transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--gray-900); border-radius: 2px; transition: 0.3s; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; padding-top: 72px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      max-width: 1200px; margin: 0 auto; padding-left: 2rem; padding-right: 2rem;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--blue-light); color: var(--blue);
+      font-weight: 700; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px; margin-bottom: 1.5rem;
+      border: 1px solid rgba(0,114,192,0.15);
+    }
+    .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+    .hero-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 0.95; letter-spacing: -0.02em;
+      margin-bottom: 1.5rem; color: var(--gray-900);
+    }
+    .hero-title .highlight { color: var(--blue); }
+    .hero-title .accent { color: var(--yellow-dark); }
+    .hero-desc { font-size: 1.1rem; color: var(--gray-500); line-height: 1.7; margin-bottom: 2.5rem; max-width: 480px; font-weight: 300; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--blue); color: white;
+      font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem;
+      border-radius: 8px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(0,114,192,0.3);
+    }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,114,192,0.4); }
+    .btn-secondary {
+      border: 2px solid var(--gray-200); color: var(--gray-700);
+      font-weight: 600; font-size: 0.95rem; padding: 0.9rem 2rem;
+      border-radius: 8px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+    .hero-visual {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .hero-card-main {
+      background: var(--blue); border-radius: 24px; padding: 3rem 2.5rem;
+      color: white; position: relative; overflow: hidden;
+      box-shadow: 0 32px 64px rgba(0,114,192,0.3);
+    }
+    .hero-card-main::before {
+      content: ''; position: absolute; top: -40px; right: -40px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+    .hero-card-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; margin-bottom: 1rem; }
+    .hero-card-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 4rem; line-height: 1; }
+    .hero-card-label { font-size: 1rem; opacity: 0.8; margin-top: 0.5rem; }
+    .hero-card-accent {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--yellow); border-radius: 16px;
+      padding: 1.5rem 2rem; color: var(--gray-900);
+      box-shadow: 0 16px 32px rgba(249,174,66,0.4);
+    }
+    .hero-card-accent-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 2rem; line-height: 1; }
+    .hero-card-accent-label { font-size: 0.75rem; font-weight: 700; margin-top: 0.25rem; }
+
+    /* STATS */
+    .stats { background: var(--gray-900); padding: 5rem 2rem; }
+    .stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 3.5rem; color: var(--yellow); line-height: 1; }
+    .stat-label { font-size: 0.875rem; color: rgba(255,255,255,0.5); margin-top: 0.5rem; font-weight: 300; letter-spacing: 0.05em; }
+
+    /* ABOUT */
+    .about { padding: 8rem 2rem; background: var(--gray-50); }
+    .about-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); margin-bottom: 1rem; }
+    .section-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; letter-spacing: -0.01em; margin-bottom: 1.5rem; }
+    .section-text { color: var(--gray-500); line-height: 1.8; font-size: 1rem; font-weight: 300; }
+    .about-features { display: flex; flex-direction: column; gap: 1.5rem; }
+    .feature-item { display: flex; gap: 1rem; align-items: flex-start; padding: 1.5rem; background: white; border-radius: 12px; border: 1px solid var(--gray-200); transition: border-color 0.2s, box-shadow 0.2s; }
+    .feature-item:hover { border-color: var(--blue); box-shadow: 0 4px 16px rgba(0,114,192,0.08); }
+    .feature-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .feature-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .feature-desc { font-size: 0.875rem; color: var(--gray-500); line-height: 1.6; }
+
+    /* SERVICES */
+    .services { padding: 8rem 2rem; }
+    .services-inner { max-width: 1200px; margin: 0 auto; }
+    .services-header { text-align: center; margin-bottom: 4rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .service-card { border: 1px solid var(--gray-200); border-radius: 16px; padding: 2.5rem; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+    .service-card:hover { border-color: var(--blue); transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0,114,192,0.1); }
+    .service-card.featured { background: var(--blue); border-color: var(--blue); color: white; }
+    .service-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1rem; color: var(--blue); letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .service-card.featured .service-num { color: rgba(255,255,255,0.5); }
+    .service-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.5rem; margin-bottom: 1rem; }
+    .service-desc { font-size: 0.9rem; color: var(--gray-500); line-height: 1.7; }
+    .service-card.featured .service-desc { color: rgba(255,255,255,0.7); }
+
+    /* CTA */
+    .cta { padding: 8rem 2rem; background: var(--gray-900); position: relative; overflow: hidden; }
+    .cta::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; border-radius: 50%; background: rgba(0,114,192,0.15); }
+    .cta-inner { max-width: 800px; margin: 0 auto; text-align: center; position: relative; }
+    .cta-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: clamp(2.5rem, 5vw, 4rem); color: white; line-height: 1; margin-bottom: 1.5rem; letter-spacing: -0.01em; }
+    .cta-title .accent { color: var(--yellow); }
+    .cta-desc { color: rgba(255,255,255,0.5); font-size: 1.1rem; margin-bottom: 2.5rem; font-weight: 300; }
+    .cta-form { display: flex; gap: 1rem; max-width: 480px; margin: 0 auto; }
+    .cta-input { flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 0.9rem 1.25rem; color: white; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
+    .cta-input::placeholder { color: rgba(255,255,255,0.3); }
+    .cta-input:focus { border-color: var(--blue); }
+    .cta-btn { background: var(--yellow); color: var(--gray-900); font-weight: 700; padding: 0.9rem 1.75rem; border-radius: 8px; border: none; cursor: pointer; font-size: 0.95rem; white-space: nowrap; transition: background 0.2s; }
+    .cta-btn:hover { background: var(--yellow-dark); }
+
+    /* FOOTER */
+    footer { background: #080f1a; padding: 3rem 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
+    footer .inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
+
+    /* ANIMATIONS */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding-top: 6rem; gap: 3rem; }
+      .hero-visual { display: none; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .cta-form { flex-direction: column; }
+      footer .inner { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <div class="nav-logo">
+      <span class="nav-logo-badge">TV</span>
+      <span class="nav-logo-text">PontoTV</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Unidades</a></li>
+      <li><a href="#">Anunciantes</a></li>
+      <li><a href="#">Franqueados</a></li>
+    </ul>
+    <a href="#contato" class="nav-cta">Fale Conosco</a>
+    <div class="hamburger" onclick="this.classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section style="min-height:100vh; padding-top:72px; display:flex; align-items:center;">
+    <div style="max-width:1200px; margin:0 auto; padding:4rem 2rem; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; width:100%;">
+      <div class="fade-up">
+        <div class="hero-tag">Mídia Indoor · Desde 2013</div>
+        <h1 class="hero-title">
+          Sua marca<br>
+          no <span class="highlight">lugar certo,</span><br>
+          na hora <span class="accent">certa.</span>
+        </h1>
+        <p class="hero-desc">Alcance seu público com impacto real. A PontoTV posiciona sua marca em TVs estrategicamente instaladas nos melhores pontos comerciais.</p>
+        <div class="hero-actions">
+          <a href="#contato" class="btn-primary">
+            Quero Anunciar
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#sobre" class="btn-secondary">Saiba mais</a>
+        </div>
+      </div>
+      <div class="hero-visual fade-up" style="animation-delay:0.2s; position:relative; height:400px;">
+        <div class="hero-card-main" style="position:absolute; top:0; left:40px; width:260px;">
+          <div class="hero-card-tag">Alcance mensal</div>
+          <div class="hero-card-num">2M+</div>
+          <div class="hero-card-label">pessoas impactadas</div>
+        </div>
+        <div class="hero-card-accent" style="position:absolute; bottom:60px; right:20px; background:var(--yellow); border-radius:16px; padding:1.5rem 2rem; box-shadow: 0 16px 32px rgba(249,174,66,0.4);">
+          <div class="hero-card-accent-num" style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:2rem; line-height:1;">150+</div>
+          <div class="hero-card-accent-label" style="font-size:0.75rem; font-weight:700; margin-top:0.25rem;">Pontos ativos</div>
+        </div>
+        <div style="position:absolute; bottom:20px; left:20px; background:white; border:1px solid var(--gray-200); border-radius:12px; padding:1rem 1.5rem; box-shadow:0 8px 24px rgba(0,0,0,0.08);">
+          <div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.25rem;">Ticket médio</div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:1.5rem; color:var(--blue);">R$ 890<span style="font-size:0.9rem">/mês</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats fade-up">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-num">150+</div>
+        <div class="stat-label">Pontos de mídia</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2M+</div>
+        <div class="stat-label">Pessoas/mês</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Anos de mercado</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Clientes atendidos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="sobre" class="about">
+    <div class="about-inner">
+      <div class="fade-up">
+        <div class="section-label">Sobre a PontoTV</div>
+        <h2 class="section-title">Publicidade que <span style="color:var(--blue)">gera resultado</span></h2>
+        <p class="section-text" style="margin-bottom:2rem;">Desde 2013, a PontoTV revoluciona a mídia indoor no Brasil, conectando marcas ao público certo através de TVs estrategicamente posicionadas em estabelecimentos comerciais de grande circulação.</p>
+        <p class="section-text">Não é só exibir um anúncio. É garantir que a sua mensagem chegue a pessoas que estão receptivas, engajadas e prontas para consumir.</p>
+      </div>
+      <div class="about-features fade-up">
+        <div class="feature-item">
+          <div class="feature-icon">📍</div>
+          <div>
+            <div class="feature-title">Localização estratégica</div>
+            <div class="feature-desc">TVs em salões, clínicas, academias e estabelecimentos de alto fluxo</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🎯</div>
+          <div>
+            <div class="feature-title">Segmentação por bairro</div>
+            <div class="feature-desc">Escolha exatamente onde sua marca vai aparecer</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📊</div>
+          <div>
+            <div class="feature-title">Relatórios de impacto</div>
+            <div class="feature-desc">Acompanhe o desempenho da sua campanha em tempo real</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <div class="services-inner">
+      <div class="services-header fade-up">
+        <div class="section-label" style="text-align:center">O que oferecemos</div>
+        <h2 class="section-title">Soluções para <span style="color:var(--blue)">cada negócio</span></h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-up">
+          <div class="service-num">01</div>
+          <div class="service-name">Mídia em TV</div>
+          <p class="service-desc">Anúncios em vídeo exibidos em TVs nos melhores pontos comerciais da cidade.</p>
+        </div>
+        <div class="service-card featured fade-up">
+          <div class="service-num">02</div>
+          <div class="service-name">Totens Exclusivos</div>
+          <p class="service-desc">Totens de alta visibilidade com sua marca em destaque em locais premium.</p>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-num">03</div>
+          <div class="service-name">Franquia PontoTV</div>
+          <p class="service-desc">Seja um franqueado e leve a PontoTV para sua cidade com suporte completo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contato" class="cta">
+    <div class="cta-inner fade-up">
+      <h2 class="cta-title">Pronto para <span class="accent">impactar</span><br>seu público?</h2>
+      <p class="cta-desc">Entre em contato agora e descubra como a PontoTV pode transformar sua estratégia de marketing.</p>
+      <div class="cta-form">
+        <input type="email" class="cta-input" placeholder="Seu melhor e-mail" />
+        <button class="cta-btn">Falar com consultor</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="inner">
+      <p>© <script>document.write(new Date().getFullYear());</script> PontoTV Publicidade · Curitiba, PR</p>
+      <p>Curitiba — PR · (41) 9999-9999</p>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
